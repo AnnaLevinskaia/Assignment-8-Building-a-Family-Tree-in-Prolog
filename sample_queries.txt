@@ -1,0 +1,49 @@
+Assignment 8 - Sample Queries and Expected Output
+
+1. Who are John's children?
+Query:
+?- setof(X, parent(john, X), Children).
+Expected output:
+Children = [david, emily].
+
+2. Is Robert Emily's grandparent?
+Query:
+?- grandparent(robert, emily).
+Expected output:
+true.
+
+3. Who are Emily's siblings?
+Query:
+?- setof(S, sibling(emily, S), Siblings).
+Expected output:
+Siblings = [david].
+
+4. Are Emily and Sophia cousins?
+Query:
+?- cousin(emily, sophia).
+Expected output:
+true.
+
+5. Who are Emily's cousins?
+Query:
+?- setof(C, cousin(emily, C), Cousins).
+Expected output:
+Cousins = [james, sophia].
+
+6. Are Emily and David cousins?
+Query:
+?- cousin(emily, david).
+Expected output:
+false.
+
+7. Who are all descendants of Robert?
+Query:
+?- setof(D, descendant(D, robert), Descendants).
+Expected output:
+Descendants = [david, emily, james, john, sophia, susan].
+
+8. Is Sophia a descendant of Robert?
+Query:
+?- descendant(sophia, robert).
+Expected output:
+true.
